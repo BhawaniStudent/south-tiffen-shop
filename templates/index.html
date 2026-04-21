@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<!-- 🔍 SEARCH -->
+<div style="padding:10px;">
+    <input type="text" id="search"
+           placeholder="Search dosa, idli..."
+           onkeyup="searchFood()"
+           style="width:100%;
+                  padding:10px;
+                  border-radius:20px;
+                  border:none;
+                  background:#eef1f5;
+                  outline:none;">
+</div>
+
+<!-- 🎯 BANNER -->
+<div style="margin:10px;
+            background:linear-gradient(to right,#ff7e5f,#feb47b);
+            padding:14px;
+            border-radius:10px;
+            color:white;
+            text-align:center;">
+    <h5 style="margin:0;">Authentic South Indian Food</h5>
+    <small>Fresh • Hygienic • Tasty</small>
+</div>
+
+<h5 style="padding-left:10px;">Recommended</h5>
+
+<!-- 🍽 MENU -->
+<div style="padding:10px;">
+
+{% for item, d in menu.items() %}
+
+<div class="card-item"
+     data-name="{{ item }}"
+     style="display:flex;
+            align-items:center;
+            background:white;
+            padding:10px;
+            margin-bottom:10px;
+            border-radius:12px;
+            box-shadow:0 2px 8px rgba(0,0,0,0.08);">
+
+    <!-- IMAGE -->
+    <img src="{{ url_for('static', filename=d.img) }}"
+         style="width:70px;height:70px;object-fit:cover;border-radius:10px;margin-right:10px;">
+
+    <!-- DETAILS -->
+    <div style="flex:1;">
+        <h6 style="margin:0;">{{ item }}</h6>
+
+        <p style="margin:3px 0;">₹ {{ d.price }}</p>
+
+        <small style="color:gray;">
+            ⭐ {{ d.rating }} • ⏱ 20 mins
+        </small>
+
+        <!-- 🔥 SINGLE BUTTON SYSTEM -->
+        <div style="display:flex; align-items:center; gap:8px;">
+
+    <a href="/remove/{{ item }}" class="btn btn-danger btn-sm">-</a>
+
+    <span style="font-weight:bold;">{{ qty }}</span>
+
+    <a href="/add/{{ item }}" class="btn btn-success btn-sm">+</a>
+
+</div>
+    </div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+<!-- 💰 BOTTOM TOTAL BAR -->
+<div style="position:fixed; bottom:0; left:0; width:100%; background:white; padding:10px; box-shadow:0 -2px 8px rgba(0,0,0,0.1);">
+
+    {% set cart = session.get('cart', {}) %}
+    {% set total = 0 %}
+
+    {% for i, q in cart.items() %}
+        {% set total = total + (menu[i].price * q) %}
+    {% endfor %}
+
+    {% set discount = 0 %}
+    {% if total > 300 %}
+        {% set discount = 50 %}
+    {% elif total > 150 %}
+        {% set discount = 20 %}
+    {% endif %}
+
+    {% set final = total - discount %}
+
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+        <div>
+            <b>₹ {{ final }}</b><br>
+            <small>Saved ₹ {{ discount }}</small>
+        </div>
+
+        <a href="/cart" class="btn btn-primary">
+            View Cart
+        </a>
+    </div>
+
+</div>
+
+<!-- 🔍 SEARCH SCRIPT -->
+<script>
+function searchFood() {
+    let input = document.getElementById("search").value.toLowerCase();
+    document.querySelectorAll(".card-item").forEach(i => {
+        let name = i.getAttribute("data-name").toLowerCase();
+        i.style.display = name.includes(input) ? "flex" : "none";
+    });
+}
+</script>
+
+{% endblock %}

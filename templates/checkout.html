@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="text-center">
+
+    <h2>✅ Order Placed Successfully!</h2>
+
+    <p>Thank you, <b>{{ name }}</b></p>
+    <p>📞 {{ phone }}</p>
+
+    <hr>
+
+    <h5>💰 Total: ₹{{ total }}</h5>
+    <h5>🎁 Discount: ₹{{ discount }}</h5>
+    <h4>🧾 Final Paid: ₹{{ final_total }}</h4>
+
+    <br>
+
+    <a href="/" class="btn btn-primary">🏠 Back to Home</a>
+
+</div>
+
+{% endblock %}

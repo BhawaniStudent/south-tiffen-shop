@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h4>📦 Order Tracking</h4>
+
+<div class="card p-3 shadow-sm">
+
+<p><b>ID:</b> {{ order[0] }}</p>
+<p><b>Name:</b> {{ order[1] }}</p>
+<p><b>Status:</b> {{ order[8] }}</p>
+
+<hr>
+
+<div class="mb-2 {% if order[8]=='Preparing' %}text-warning{% endif %}">
+🍳 Preparing
+</div>
+
+<div class="mb-2 {% if order[8]=='Out for Delivery' %}text-primary{% endif %}">
+🚚 Out for Delivery
+</div>
+
+<div class="mb-2 {% if order[8]=='Delivered' %}text-success{% endif %}">
+✅ Delivered
+</div>
+
+</div>
+
+{% endblock %}

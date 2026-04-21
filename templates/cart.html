@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h3>🧾 Cart Bill</h3>
+
+{% if items %}
+
+<table class="table table-bordered">
+
+    <tr>
+        <th>Item</th>
+        <th>Qty</th>
+        <th>Price</th>
+        <th>Total</th>
+    </tr>
+
+    {% for i in items %}
+    <tr>
+        <td>{{ i.name }}</td>
+        <td>{{ i.qty }}</td>
+        <td>₹{{ i.price }}</td>
+        <td>₹{{ i.subtotal }}</td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+<hr>
+
+<h5>💰 Total: ₹{{ total }}</h5>
+<h5>🎁 Discount: ₹{{ discount }}</h5>
+<h3>🧾 Final Pay: ₹{{ final }}</h3>
+
+<form action="/checkout" method="post">
+
+    <input type="text" name="name"
+           placeholder="Enter your name"
+           class="form-control mb-2" required>
+
+    <input type="text" name="phone"
+           placeholder="Enter phone number"
+           class="form-control mb-2" required>
+
+    <button type="submit" class="btn btn-success w-100">
+        💳 Proceed to Payment
+    </button>
+
+</form>
+
+{% else %}
+
+<p>No items in cart ❌</p>
+
+{% endif %}
+
+{% endblock %}

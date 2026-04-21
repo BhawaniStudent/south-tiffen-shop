@@ -1,0 +1,142 @@
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Arial;
+    background: #f5f6fa;
+}
+
+/* 🔝 TOPBAR */
+.topbar {
+    background: white;
+    padding: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+}
+
+.logo img {
+    width: 40px;
+    height: 40px;
+    margin-right: 10px;
+}
+
+.logo h3 {
+    margin: 0;
+    font-size: 16px;
+}
+
+.logo p {
+    margin: 0;
+    font-size: 12px;
+    color: gray;
+}
+
+/* 🔍 SEARCH */
+.search-box {
+    padding: 10px;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 25px;
+    border: none;
+    background: #eef1f5;
+    outline: none;
+}
+
+/* 🎯 BANNER */
+.banner {
+    margin: 10px;
+    padding: 18px;
+    border-radius: 12px;
+    background: linear-gradient(to right, #ff7e5f, #feb47b);
+    color: white;
+    text-align: center;
+}
+
+/* TITLE */
+.title {
+    padding-left: 12px;
+}
+
+/* 🍽 LIST STYLE (NOT GRID) */
+.cards {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 10px;
+}
+
+/* 🧾 CARD (HORIZONTAL LIKE MEESHO) */
+.card {
+    display: flex;
+    background: white;
+    border-radius: 12px;
+    padding: 8px;
+    align-items: center;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+
+/* 🖼 IMAGE LEFT */
+.card img {
+    width: 90px;
+    height: 90px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-right: 10px;
+}
+
+/* 📄 RIGHT SIDE */
+.info {
+    flex: 1;
+}
+
+/* TITLE */
+.info h4 {
+    margin: 0;
+    font-size: 14px;
+}
+
+/* PRICE */
+.info p {
+    margin: 3px 0;
+    font-size: 13px;
+    color: #444;
+}
+
+/* ⭐ EXTRA */
+.extra {
+    font-size: 11px;
+    color: gray;
+}
+
+/* ➕ BUTTON RIGHT */
+.card form {
+    display: flex;
+    align-items: center;
+}
+
+.card button {
+    padding: 6px 10px;
+    border: none;
+    background: #28a745;
+    color: white;
+    border-radius: 8px;
+    font-size: 12px;
+}
+
+/* 🛒 CART BUTTON */
+.cart-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #28a745;
+    color: white;
+    padding: 14px;
+    border-radius: 50%;
+    text-decoration: none;
+    font-size: 18px;
+}
